@@ -1,7 +1,7 @@
 import PageHero from '../components/PageHero';
 import { useTheme } from '../context/ThemeContext';
 
-export default function ProductDetail({ setView }: { setView: (view: any) => void }) {
+export default function ProductDetail({ setView }: { setView: (view: 'home' | 'product' | 'cart' | 'favorites') => void }) {
   const { theme } = useTheme();
 
   return (

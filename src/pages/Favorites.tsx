@@ -1,8 +1,8 @@
 import PageHero from '../components/PageHero';
-import { useTheme } from '../context/ThemeContext';
+import { useTheme } from '../context/ThemeContext'; // <--- Import correto recuperado
 
-export default function Favorites({ setView }: { setView: (view: any) => void }) {
-  const { theme } = useTheme();
+export default function Favorites({ setView }: { setView: (view: 'home' | 'product' | 'cart' | 'favorites') => void }) {
+  const { theme } = useTheme(); // <--- Linha crucial para ler as variáveis da atmosfera
 
   return (
     <div className="flex flex-col w-full min-h-screen">
