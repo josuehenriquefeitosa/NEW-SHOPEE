@@ -1,119 +1,64 @@
-interface ProductDetailProps {
-  setView: (view: 'home' | 'product' | 'cart' | 'favorites') => void;
-}
+import PageHero from '../components/PageHero';
+import { useTheme } from '../context/ThemeContext';
 
-export default function ProductDetail({ setView }: ProductDetailProps) {
-  // Dados simulados do produto selecionado com base nas suas imagens
-  const produto = {
-    nome: "Proteste de Ropamanielic Wireless Headphone",
-    descricao: "Headphone Premium de alta fidelidade com isolamento acústico ativo e estrutura reforçada, ideal para monitoramento de áudio ou uso cotidiano prolongado.",
-    preco: "69,90",
-    especificacoes: [
-      "Battery Life: 50-m hour",
-      "Battery Me: 2.5 hous",
-      "Drivers: comements of 3 drivers",
-      "Drivers: Sanccommaorto",
-      "Weight: 2.3eg"
-    ],
-    vendas: "234",
-    avaliacao: "4.8"
-  };
+export default function ProductDetail({ setView }: { setView: (view: any) => void }) {
+  const { theme } = useTheme();
 
   return (
-    <div className="space-y-6 animate-fadeIn">
-      {/* Botão de Voltar Simples e Elegante */}
-      <button 
-        onClick={() => setView('home')}
-        className="text-xs font-semibold text-ui-muted hover:text-shopee flex items-center gap-1 transition-colors"
-      >
-        ← Voltar para a Queima de Estoque
-      </button>
-
-      {/* Grid Principal do Produto */}
-      <div className="bg-glass-bg border border-glass-border backdrop-blur-md rounded-2xl p-6 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-8">
-        
-        {/* COLUNA ESQUERDA: Bloco de Imagens (40% de espaço na Grid) */}
-        <div className="md:col-span-5 flex gap-3">
-          
-          {/* Miniaturas Laterais de Suporte (Estilo Mercado Livre) */}
-          <div className="flex flex-col gap-2">
-            {[1, 2, 3, 4].map((i) => (
-              <div 
-                key={i} 
-                className="w-12 h-12 bg-white/60 border border-ui-stroke rounded-lg flex items-center justify-center text-xs text-ui-muted/40 font-light select-none shadow-sm"
-              >
-                ✕
-              </div>
-            ))}
-          </div>
-
-          {/* Imagem Principal em Destaque com o "X" */}
-          <div className="flex-grow aspect-square bg-white/80 border border-ui-stroke rounded-2xl flex items-center justify-center text-ui-muted/30 font-light text-5xl shadow-inner relative select-none">
+    <div className="flex flex-col w-full min-h-screen">
+      {/* Imagem de Fundo Dinâmica */}
+      <PageHero>
+        <div 
+          className={`backdrop-blur-xl rounded-[32px] p-6 md:p-8 shadow-2xl transition-all duration-500 border flex flex-col md:flex-row gap-8 ${
+            theme.isDark ? 'bg-white/10 border-white/20 text-white' : 'bg-stone-900/40 border-black/10 text-white'
+          }`}
+        >
+          {/* Imagem Premium do Produto */}
+          <div className="w-full md:w-1/2 aspect-square bg-slate-900/20 border border-white/10 rounded-2xl flex items-center justify-center text-4xl font-light shadow-inner">
             ✕
-            <span className="absolute bottom-3 right-3 text-[10px] text-ui-muted/40 font-mono">[futura_imagem.png]</span>
           </div>
 
-        </div>
-
-        {/* COLUNA DIREITA: Detalhes Técnicos e CTAs (70% de espaço na Grid) */}
-        <div className="md:col-span-7 flex flex-col justify-between space-y-6">
-          
-          {/* Bloco de Cabeçalho do Produto */}
-          <div className="space-y-2">
-            <span className="text-[11px] text-ui-muted/70 font-semibold uppercase tracking-wider block">
-              Novo | {produto.vendas} vendidos
-            </span>
-            <h1 className="text-ui-text font-bold text-xl md:text-2xl tracking-tight leading-tight">
-              {produto.nome}
-            </h1>
-            <p className="text-xs text-ui-muted/80 leading-relaxed max-w-xl">
-              {produto.descricao}
-            </p>
-          </div>
-
-          {/* Divisor Interno */}
-          <hr className="border-ui-stroke/40" />
-
-          {/* Especificações Técnicas em Lista */}
-          <div className="bg-white/40 border border-white/60 rounded-xl p-4 space-y-2">
-            <h3 className="text-xs font-bold text-ui-text uppercase tracking-wide">Especificações Técnicas:</h3>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-ui-muted font-medium list-disc pl-4">
-              {produto.especificacoes.map((spec, index) => (
-                <li key={index}>{spec}</li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Bloco de Preço e Botões de Ação */}
-          <div className="bg-white/60 border border-ui-stroke/20 p-4 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
-            <div>
-              <span className="text-xs text-ui-muted font-medium block">Preço à vista:</span>
-              <span className="text-shopee font-black text-3xl tracking-tight">R$ {produto.preco}</span>
+          {/* Dados de Compra */}
+          <div className="flex flex-col justify-between py-2 space-y-4 md:w-1/2">
+            <div className="space-y-2">
+              <span className="text-[10px] font-bold uppercase tracking-widest bg-white/10 px-2.5 py-1 rounded-full text-white">Lançamento 2026</span>
+              <h1 className="text-2xl md:text-3xl font-black tracking-tight text-white">Shopee Seavend Phone Pro</h1>
+              <p className="text-xs opacity-70 text-white/90">O ápice do minimalismo técnico e performance refinada para o seu setup.</p>
             </div>
 
-            {/* Ações de Compra */}
-            <div className="flex gap-2 w-full sm:w-auto">
+            <div className="space-y-1">
+              <span className="text-xs opacity-60 text-white/80">Preço Exclusivo</span>
+              <div className="text-3xl font-black" style={{ color: theme.accent }}>R$ 29,00</div>
+            </div>
+
+            <div className="flex gap-4 pt-4">
               <button 
-                onClick={() => {
-                  alert('Adicionado ao carrinho com sucesso!');
-                  setView('cart');
-                }}
-                className="flex-1 sm:flex-initial border border-shopee text-shopee hover:bg-shopee/5 font-bold text-xs py-3 px-5 rounded-xl transition-all shadow-sm"
+                onClick={() => setView('cart')}
+                className="flex-grow py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white shadow-lg transform active:scale-95 transition-all hover:brightness-110"
+                style={{ backgroundColor: theme.accent }}
               >
-                Adicionar ao Carrinho
+                ⚡ Adicionar ao Carrinho
               </button>
               <button 
-                onClick={() => alert('Redirecionando para o fluxo de checkout...')}
-                className="flex-1 sm:flex-initial bg-shopee hover:bg-shopee-dark text-white font-bold text-xs py-3 px-6 rounded-xl transition-all shadow-sm"
+                onClick={() => setView('home')}
+                className="px-5 py-3.5 rounded-xl text-xs font-bold border border-white/20 bg-white/5 hover:bg-white/10 text-white transition-all"
               >
-                Comprar Agora
+                Voltar
               </button>
             </div>
           </div>
-
         </div>
+      </PageHero>
 
-      </div>
+      {/* Detalhes Técnicos Inferiores */}
+      <section className="transition-colors duration-1000 px-4 sm:px-6 lg:px-8 py-12 flex-grow" style={{ backgroundColor: theme.queimaBg }}>
+        <div className="max-w-7xl mx-auto border-t border-white/5 pt-8">
+          <h3 className="font-black text-lg mb-4" style={{ color: theme.textPrimary }}>Especificações do Sistema</h3>
+          <p className="text-xs opacity-60 leading-relaxed max-w-2xl" style={{ color: theme.textPrimary }}>
+            Desenvolvido sob rígidos padrões de engenharia. Apresenta blindagem eletrostática avançada, isolamento acústico estrutural ativo e compatibilidade nativa com ecossistemas de alta fidelidade sonora e elétrica.
+          </p>
+        </div>
+      </section>
     </div>
   );
 }

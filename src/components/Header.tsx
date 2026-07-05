@@ -1,72 +1,96 @@
-export default function Header({ currentView, setView }) {
+import { useState, useEffect } from 'react';
+import { useTheme } from '../context/ThemeContext';
+
+interface HeaderProps {
+  currentView: 'home' | 'product' | 'cart' | 'favorites';
+  setView: (view: 'home' | 'product' | 'cart' | 'favorites') => void;
+}
+
+export default function Header({ currentView, setView }: HeaderProps) {
+  const [scrolled, setScrolled] = useState(false);
+  const { theme, nextTheme } = useTheme();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Condicional de posicionamento: Apenas a Home recebe 'fixed top-0 left-0 w-full', as demais usam 'absolute top-0 left-0 w-full'
+  const positionClass = currentView === 'home' ? 'fixed' : 'absolute';
+
   return (
-    <header className="sticky top-0 z-50 bg-glass-bg border-b border-glass-border backdrop-blur-md px-6 py-3 shadow-sm transition-all">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+    <header 
+      className={`${positionClass} top-0 left-0 w-full z-50 transition-all duration-300 ${
+        scrolled && currentView === 'home'
+          ? 'backdrop-blur-md border-b shadow-lg' 
+          : 'bg-transparent border-none'
+      }`}
+      style={{
+        backgroundColor: scrolled && currentView === 'home' ? (theme.isDark ? 'rgba(26, 18, 15, 0.75)' : 'rgba(255, 255, 255, 0.75)') : 'transparent',
+        borderColor: theme.isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)'
+      }}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         
-        {/* Lado Esquerdo: Logo clicável que retorna para a Home */}
+        {/* LOGO ADAPTATIVA */}
         <div 
           onClick={() => setView('home')} 
-          className="flex items-center gap-2 cursor-pointer select-none group"
+          className="font-black text-2xl tracking-tight cursor-pointer select-none active:scale-95 transition-transform"
+          style={{ color: theme.textPrimary }}
         >
-          <div className="bg-shopee text-white font-black text-2xl px-3 py-1 rounded-xl shadow-sm group-hover:bg-shopee-dark transition-colors">
-            S
-          </div>
-          <span className="text-shopee font-black text-2xl tracking-tight group-hover:text-shopee-dark transition-colors">
-            Shopee<span className="text-ui-text font-light text-sm ml-1">Reformulada</span>
-          </span>
+          Shopee
         </div>
 
-        {/* Centro: Barra de Pesquisa Minimalista com Ícone */}
-        <div className="w-full md:max-w-xl relative">
-          <input
-            type="text"
-            placeholder="Buscar produtos, marcas e listas..."
-            className="w-full bg-white/80 border border-ui-stroke rounded-full pl-5 pr-12 py-2 text-sm text-ui-text placeholder:text-ui-muted/60 focus:outline-none focus:border-shopee focus:bg-white shadow-inner transition-all"
-          />
-          <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-2 text-ui-muted">
-            <span className="text-xs font-light text-ui-stroke">|</span>
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 hover:text-shopee cursor-pointer transition-colors">
-              <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5 1.97-5 1.97m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.604 10.604Z" />
-            </svg>
+        {/* INPUT DE BUSCA */}
+        <div className="flex-grow max-w-md mx-8 hidden sm:block">
+          <div className="relative">
+            <input 
+              type="text" 
+              placeholder="Buscar produtos, marcas e listas..." 
+              className="w-full rounded-xl px-4 py-2 text-xs transition-all backdrop-blur-sm shadow-sm focus:outline-none"
+              style={{
+                backgroundColor: theme.isDark ? 'rgba(255, 255, 255, 0.15)' : 'rgba(0, 0, 0, 0.06)',
+                color: theme.textPrimary,
+                border: `1px solid ${theme.isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`
+              }}
+            />
+            <span className="absolute right-3 top-2.5 text-xs opacity-60" style={{ color: theme.textPrimary }}>🔍</span>
           </div>
         </div>
 
-        {/* Lado Direito: Navegação, Controles Técnicos e Acessibilidade */}
-        <div className="flex items-center gap-6 text-sm font-medium text-ui-muted">
+        {/* NAVEGAÇÃO + CONTROLE DE ATMOSFERA */}
+        <nav className="flex items-center gap-5 text-xs font-bold tracking-wide" style={{ color: theme.textPrimary }}>
+          <button 
+            onClick={() => setView('favorites')} 
+            className={`transition-colors py-2 px-1 relative ${currentView === 'favorites' ? 'text-orange-500' : 'opacity-80 hover:opacity-100'}`}
+          >
+            📋 Minhas Listas
+          </button>
           
-          {/* Controles do Wireframe (A/a, H/C e Idioma) */}
-          <div className="flex items-center gap-3 bg-white/50 px-3 py-1.5 rounded-full border border-ui-stroke/40 text-xs">
-            <button className="hover:text-shopee font-bold transition-colors" title="Acessibilidade: Tamanho da Fonte">A/a</button>
-            <span className="text-ui-stroke">|</span>
-            <button className="hover:text-shopee font-bold transition-colors" title="Controle de Alto Contraste">H/C</button>
-            <span className="text-ui-stroke">|</span>
-            <button className="hover:text-shopee flex items-center gap-1 transition-colors" title="Mudar Idioma">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-3.5 h-3.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3" />
-              </svg>
-            </button>
-          </div>
+          <button 
+            onClick={() => setView('cart')} 
+            className={`transition-colors py-2 px-1 relative ${currentView === 'cart' ? 'text-orange-500' : 'opacity-80 hover:opacity-100'}`}
+          >
+            🛒 Carrinho
+          </button>
 
-          {/* Links de Atalhos para as Telas do Protótipo */}
-          <nav className="flex items-center gap-4">
-            <button 
-              onClick={() => setView('favorites')} 
-              className={`hover:text-shopee transition-colors flex items-center gap-1 ${currentView === 'favorites' ? 'text-shopee font-bold' : ''}`}
-            >
-              Favoritos
-            </button>
-            <button 
-              onClick={() => setView('cart')} 
-              className={`hover:text-shopee transition-colors relative p-1 ${currentView === 'cart' ? 'text-shopee font-bold' : ''}`}
-            >
-              Carrinho
-              <span className="absolute -top-1 -right-1 bg-shopee text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">
-                3
-              </span>
-            </button>
-          </nav>
+          <span className="w-px h-4 opacity-20 hidden md:block" style={{ backgroundColor: theme.textPrimary }} />
 
-        </div>
+          {/* BOTÃO LIGA/DESLIGA DE ATMOSFERA INTEGRADO */}
+          <button 
+            onClick={nextTheme}
+            className="flex items-center gap-1.5 py-1.5 px-3 rounded-full border transition-all active:scale-95 hover:bg-white/10"
+            style={{ borderColor: theme.isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.2)' }}
+            title={`Atmosfera Atual: ${theme.name}`}
+          >
+            <span className="text-sm">🌓</span>
+            <span className="text-[10px] uppercase tracking-wider hidden lg:inline">Atmosfera</span>
+          </button>
+        </nav>
+
       </div>
     </header>
   );
