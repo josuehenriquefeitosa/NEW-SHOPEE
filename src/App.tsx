@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Header from './components/Header';
+import Footer from './components/Footer'; // Importação do nosso novo componente
 import Home from './pages/Home';
 import ProductDetail from './pages/ProductDetail';
 import Favorites from './pages/Favorites';
@@ -26,16 +27,8 @@ function AppContent() {
         {view === 'cart' && <Cart setView={setView} />}
       </main>
 
-      {/* Rodapé dinâmico que se adapta à cor da seção inferior do tema */}
-      <footer 
-        className="text-center py-10 text-[10px] uppercase tracking-[4px] opacity-40 border-t transition-colors duration-1000" 
-        style={{ 
-          backgroundColor: theme.queimaBg,
-          borderColor: theme.isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)'
-        }}
-      >
-        © 2026 Shopee
-      </footer>
+      {/* Mega Rodapé importado e isolado no seu próprio componente */}
+      <Footer />
     </div>
   );
 }
