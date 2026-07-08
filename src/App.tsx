@@ -18,6 +18,7 @@ function AppContent() {
     >
       {/* O Header agora gerencia internamente o botão de Atmosfera */}
       <Header currentView={view} setView={setView} />
+     
       
       {/* Container principal limpo */}
       <main className="flex-grow w-full">

@@ -11,17 +11,12 @@ export interface Atmosphere {
 }
 
 export const atmospheres: Atmosphere[] = [
-  // --- TEMAS ESCUROS (Dark Mode) ---
-  { id: 1, name: "Midnight Tech", image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1920", isDark: true, accent: "#ee4d2d", queimaBg: "#1a120f", textPrimary: "#ffffff", headerIcons: "#ffffff" },
-  { id: 2, name: "Deep Interior", image: "https://images.unsplash.com/photo-1516550893923-42d28e5677af?q=80&w=1920", isDark: true, accent: "#f59e0b", queimaBg: "#171717", textPrimary: "#ffffff", headerIcons: "#ffffff" },
-  { id: 3, name: "Cyber Purple", image: "https://images.unsplash.com/photo-1519750783826-e2420f4d687f?q=80&w=1920", isDark: true, accent: "#a855f7", queimaBg: "#0f0c1d", textPrimary: "#ffffff", headerIcons: "#ffffff" },
-  { id: 4, name: "Dark Architecture", image: "https://images.unsplash.com/photo-1510074377623-8cf13fb86c08?q=80&w=1920", isDark: true, accent: "#3b82f6", queimaBg: "#111827", textPrimary: "#ffffff", headerIcons: "#ffffff" },
-  { id: 5, name: "Abstract Night", image: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=1920", isDark: true, accent: "#10b981", queimaBg: "#0a0a0a", textPrimary: "#ffffff", headerIcons: "#ffffff" },
-
-  // --- TEMAS CLAROS (Light Mode) ---
-  { id: 6, name: "Soft Beige", image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1920", isDark: false, accent: "#ee4d2d", queimaBg: "#c6c6c6", textPrimary: "#1e293b", headerIcons: "#334155" },
-  { id: 7, name: "Clean Office", image: "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?q=80&w=1920", isDark: false, accent: "#0f172a", queimaBg: "#c6c6c6", textPrimary: "#0f172a", headerIcons: "#0f172a" },
-  { id: 8, name: "Modern White", image: "https://images.unsplash.com/photo-1517705008128-361805f42e86?q=80&w=1920", isDark: false, accent: "#3b82f6", queimaBg: "#c6c6c6", textPrimary: "#1e293b", headerIcons: "#1e293b" },
-  { id: 9, name: "Light Industrial", image: "https://images.unsplash.com/photo-1481277542470-605612bd2d61?q=80&w=1920", isDark: false, accent: "#ee4d2d", queimaBg: "#c6c6c6", textPrimary: "#111827", headerIcons: "#111827" },
-  { id: 10, name: "Pure Minimal", image: "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?q=80&w=1920", isDark: false, accent: "#10b981", queimaBg: "#c6c6c6", textPrimary: "#000000", headerIcons: "#000000" },
+  { id: 1, name: "Midnight Tech", image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1920", isDark: true, accent: "#ee4d2d", queimaBg: "#1a123f", textPrimary: "#ffffff", headerIcons: "#ffffff" },
+  { id: 2, name: "Soft Beige", image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1920", isDark: false, accent: "#ee4d2d", queimaBg: "#c6c6c6", textPrimary: "#1e293b", headerIcons: "#334155" },
+  { id: 3, name: "Deep Interior", image: "https://images.unsplash.com/photo-1516550893923-42d28e5677af?q=80&w=1920", isDark: true, accent: "#f59e0b", queimaBg: "#171717", textPrimary: "#ffffff", headerIcons: "#ffffff" },
+  { id: 4, name: "Modern White", image: "https://images.unsplash.com/photo-1517705008128-361805f42e86?q=80&w=1920", isDark: false, accent: "#3b82f6", queimaBg: "#c6c6c6", textPrimary: "#1e293b", headerIcons: "#1e293b" },
+  { id: 5, name: "Dark Architecture", image: "https://images.unsplash.com/photo-1510074377623-8cf13fb86c08?q=80&w=1920", isDark: true, accent: "#3b82f6", queimaBg: "#111827", textPrimary: "#ffffff", headerIcons: "#ffffff" },
+  { id: 6, name: "Light Industrial", image: "https://images.unsplash.com/photo-1481277542470-605612bd2d61?q=80&w=1920", isDark: false, accent: "#ee4d2d", queimaBg: "#c6c6c6", textPrimary: "#111827", headerIcons: "#111827" },
+  { id: 7, name: "Abstract Night", image: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=1920", isDark: true, accent: "#10b981", queimaBg: "#0a0a0a", textPrimary: "#ffffff", headerIcons: "#ffffff" },
+  { id: 8, name: "Pure Minimal", image: "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?q=80&w=1920", isDark: false, accent: "#10b981", queimaBg: "#c6c6c6", textPrimary: "#000000", headerIcons: "#000000" }
 ];
